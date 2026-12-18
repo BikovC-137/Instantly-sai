@@ -1,439 +1,1627 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Программа Сисадмина — Скачать и FAQ</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Instally // Программа и флеш-карта сисадмина — Официальный сайт и гайд</title>
     <style>
-        /* Базовые стили и сброс настроек */
+        :root {
+            --bg-main: #13131a;
+            --bg-card: #1d1d26;
+            --bg-card-hover: #252532;
+            --bg-header: rgba(19, 19, 26, 0.92);
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --accent-glow: rgba(139, 92, 246, 0.25);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: #2e2e3e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: #f8fafc;
-            color: #1e293b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-            width: 100%;
-        }
-
-        /* 1. ШАПКА И НАВИГАЦИЯ */
-        .header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        /* Навигация */
+        header {
             position: sticky;
             top: 0;
             z-index: 1000;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 5%;
         }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
             height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #2563eb;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
             display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-
-        /* Общие стили для секций */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 15px;
-            color: #0f172a;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 50px;
-            font-size: 1.1rem;
-        }
-
-        /* 2. БЛОК: ГЛАВНАЯ */
-        .hero {
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            padding: 140px 0;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #1e3a8a;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #475569;
-            max-width: 600px;
-            margin: 0 auto 40px auto;
-        }
-
-        /* Кнопки */
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        /* 3. БЛОК: СКАЧАТЬ */
-        .download {
-            background-color: #ffffff;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .download-box {
-            background: #0f172a;
-            color: #ffffff;
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            gap: 25px;
-            text-align: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            text-decoration: none;
         }
 
-        .download-box h2 {
-            color: #ffffff;
-            font-size: 1.6rem;
+        .logo-diamond {
+            color: var(--accent);
+            font-size: 1.4rem;
+            text-shadow: 0 0 12px var(--accent);
         }
 
-        .btn-light {
-            background-color: #ffffff;
-            color: #0f172a;
-            width: 100%;
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
         }
 
-        .btn-light:hover {
-            background-color: #f1f5f9;
-            transform: translateY(-2px);
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
-        /* 4. БЛОК: КЛАССИЧЕСКИЙ FAQ АККОРДЕОН */
-        .knowledge-base {
-            background-color: #f1f5f9;
-            border-top: 1px solid #e2e8f0;
+        nav a:hover {
+            color: var(--accent);
         }
 
-        .faq-wrapper {
-            max-width: 800px;
+        .nav-badge {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Общие контейнеры */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .faq-item {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: border-color 0.2s ease;
+        .section-header {
+            margin-bottom: 48px;
         }
 
-        .faq-item:hover {
-            border-color: #2563eb;
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Интерактивная кнопка-вопрос */
-        .faq-question {
-            padding: 20px 25px;
-            background: #ffffff;
+        .section-title span {
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* Hero Блок */
+        .hero {
+            padding-top: 90px;
+            padding-bottom: 80px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
             font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            max-width: 850px;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 740px;
+            margin-bottom: 32px;
+        }
+
+        .hero-desc strong {
+            color: var(--text-primary);
+        }
+
+        .hero-meta {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            padding: 18px 24px;
+            border-radius: 10px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 36px;
+            font-size: 0.92rem;
+        }
+
+        .hero-meta div strong {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+        }
+
+        /* Карточки особенностей */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Гайд */
+        .guide-section {
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(29, 29, 38, 0.35) 0%, rgba(19, 19, 26, 0) 100%);
+        }
+
+        .guide-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .guide-tab {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guide-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+
+        .guide-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .guide-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .guide-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(139, 92, 246, 0.18);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            font-weight: 800;
+            font-family: monospace;
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+
+        .step-card h4 {
             font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* Макет PyQt6 интерфейса */
+        .ui-tour-wrapper {
+            background: #181820;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .ui-window-bar {
+            background: #111117;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .ui-window-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .ui-window-controls {
+            display: flex;
+            gap: 12px;
+            font-family: monospace;
+            color: var(--text-muted);
+        }
+
+        .ui-app-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .ui-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ui-brand-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .ui-search-mock {
+            flex: 1;
+            min-width: 220px;
+            max-width: 420px;
+            background: #121218;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 14px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .ui-search-mock:hover,
+        .ui-hotspot:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .ui-controls-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .ui-force-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: #1f1f2b;
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .ui-gear-btn {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ui-body {
+            padding: 20px 24px;
+        }
+
+        .ui-cat-label {
+            color: var(--accent);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ui-cat-label small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        .ui-cards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .ui-soft-card {
+            background: #22222d;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .ui-soft-card:hover {
+            border-color: var(--accent);
+        }
+
+        .ui-soft-card h5 {
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .ui-soft-card p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .ui-install-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .ui-queue-panel {
+            background: #13131a;
+            border-top: 1px solid var(--border-color);
+            padding: 16px 24px;
+            cursor: pointer;
+        }
+
+        .ui-queue-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .ui-queue-item {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-ok {
+            color: var(--success);
+        }
+
+        .status-warn {
+            color: var(--warning);
+        }
+
+        .status-cancel {
+            color: var(--danger);
+        }
+
+        .ui-progress-bar {
+            height: 8px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .ui-inspector-box {
+            background: rgba(139, 92, 246, 0.1);
+            border-top: 1px solid rgba(139, 92, 246, 0.35);
+            padding: 16px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .ui-inspector-box strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .ui-inspector-box p {
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .guide-two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .guide-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 26px;
+        }
+
+        .guide-info-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            color: var(--accent);
+        }
+
+        .guide-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guide-list li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .guide-list li::before {
+            content: "▸";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .guide-list li strong {
+            color: var(--text-primary);
+        }
+
+        .code-inline {
+            background: #121218;
+            border: 1px solid var(--border-color);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.86rem;
+            color: #c4b5fd;
+        }
+
+        /* Каталог */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .catalog-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .catalog-card h4 {
+            color: var(--accent);
+            font-size: 1.08rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .catalog-card h4 span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .soft-tag {
+            background: #14141c;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+        }
+
+        /* Загрузка */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .download-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .download-card .os-icon {
+            font-size: 2.8rem;
+            margin-bottom: 14px;
+        }
+
+        .download-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .download-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+
+        .btn-disabled {
+            background: #252532;
+            color: var(--text-muted);
+            cursor: not-allowed;
+            border: 1px solid var(--border-color);
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            user-select: none;
-            color: #1e293b;
-            transition: background-color 0.2s ease;
+            gap: 16px;
         }
 
         .faq-question:hover {
-            background-color: #f8fafc;
+            background: var(--bg-card-hover);
         }
 
-        /* Индикатор + / - */
-        .faq-icon {
-            font-size: 1.3rem;
-            color: #2563eb;
-            font-weight: bold;
-            transition: transform 0.25s ease;
+        .faq-toggle {
+            color: var(--accent);
+            font-size: 1.4rem;
+            font-weight: 700;
+            transition: transform 0.2s;
         }
 
-        /* Блок ответа (Плавное разворачивание по высоте) */
+        .faq-item.open .faq-toggle {
+            transform: rotate(45deg);
+        }
+
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #475569;
-            font-size: 1rem;
-            background-color: #f8fafc;
+            transition: max-height 0.28s ease;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
         }
 
-        .faq-answer-content {
-            padding: 20px 25px;
-            border-top: 1px solid #f1f5f9;
+        .faq-item.open .faq-answer {
+            max-height: 360px;
+            padding-bottom: 20px;
         }
 
-        /* Стили активного (открытого) аккордеона */
-        .faq-item.active {
-            border-color: #2563eb;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 300px; /* С запасом для текста */
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg); /* Поворачивает плюсик, превращая в крестик/минус */
-            color: #ef4444;
-        }
-
-        /* ПОДВАЛ (FOOTER) */
-        .footer {
-            background-color: #0f172a;
-            color: #64748b;
-            padding: 30px 0;
+        /* Футер */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 5%;
             text-align: center;
+            color: var(--text-secondary);
             font-size: 0.9rem;
-            border-top: 1px solid #1e293b;
-            margin-top: auto;
         }
 
-        /* АДАПТИВНОСТЬ */
+        .footer-brand {
+            font-weight: 800;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            color: var(--text-primary);
+            padding: 16px 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            display: none;
+            max-width: 380px;
+        }
+
+        .toast.show {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .navbar { flex-direction: column; height: auto; padding: 15px 0; gap: 15px; }
-            .nav-links { gap: 20px; }
-            section { padding: 60px 0; }
-            .download-grid { grid-template-columns: 1fr; }
-            .faq-question { padding: 15px 20px; font-size: 1rem; }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            section {
+                padding: 56px 5%;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Шапка с навигацией -->
-    <header class="header">
-        <div class="container navbar">
-            <div class="logo">SysAdmin.tools</div>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="nav-container">
+            <a
+                href="#top"
+                class="logo"
+            >
+                <span class="logo-diamond">◆</span>
+                <span>INSTALLY.exe</span>
+            </a>
             <nav>
-                <ul class="nav-links">
-                    <li><a href="#home">Главная</a></li>
+                <ul>
+                    <li><a href="#top">Главная</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#guide">Гайд по пользованию</a></li>
+                    <li><a href="#catalog">Каталог ПО</a></li>
                     <li><a href="#download">Скачать</a></li>
-                    <li><a href="#kb">База знаний</a></li>
+                    <li><a href="#faq">База знаний</a></li>
                 </ul>
             </nav>
+            <span class="nav-badge">PyQt6 Edition</span>
         </div>
     </header>
 
-    <!-- Блок: Главная -->
-    <section id="home" class="hero">
-        <div class="container">
-            <h1>Программа Сисадмина</h1>
-            <p>Универсальный инструмент для мониторинга сети, автоматизации рутинных задач и быстрого устранения неполадок в корпоративной ИТ-инфраструктуре.</p>
-            <a href="#download" class="btn btn-primary">Перейти к скачиванию</a>
+    <!-- Главный экран -->
+    <section
+        id="top"
+        class="hero"
+    >
+        <div class="hero-tag">Проект МГТУ им. Г.И. Носова • Многопрофильный колледж</div>
+        <h1>Программа и флеш-карта Системного Администратора</h1>
+        <p class="hero-desc">
+            Унифицированное ПО для студентов, преподавателей и IT-специалистов. Автоматическая установка через
+            официальные пакетные менеджеры, разбор путей установки, умные цепочки <strong>Chocolatey → WinGet</strong> и
+            <strong>APT → Snap</strong>, а также офлайн-библиотека из <strong>30+ установщиков</strong> на
+            флеш-накопителе <strong>512 ГБ</strong>.
+        </p>
+
+        <div class="hero-meta">
+            <div><strong>Авторы:</strong> Дресвянников К.М. и Гайсин Т.С. (Группа Кс-26-1)</div>
+            <div><strong>Руководитель:</strong> Марков Д.Д.</div>
+            <div><strong>Специальность:</strong> 09.02.01 Компьютерные системы и комплексы</div>
+        </div>
+
+        <div class="hero-actions">
+            <a
+                href="#download"
+                class="btn btn-primary"
+            >⬇ Скачать дистрибутив</a>
+            <a
+                href="#guide"
+                class="btn btn-secondary"
+            >📖 Открыть руководство пользователя</a>
         </div>
     </section>
 
-    <!-- Блок: Скачать -->
-    <section id="download" class="download">
-        <div class="container">
-            <h2 class="section-title">Доступно для всех платформ</h2>
-            
-            <div class="download-grid">
-                <div class="download-box">
-                    <h2>Версия для Windows</h2>
-                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally.exe" class="btn btn-light" download>Скачать для Windows</a>
+    <!-- Суть проекта -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title"><span>//</span> Суть проекта</h2>
+            <p class="section-subtitle">Гибридный формат (онлайн + офлайн), кроссплатформенный Python-бэкенд и
+                современный интерфейс PyQt6</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Умные цепочки движков</h3>
+                <p>На Windows сначала используется <strong>Chocolatey</strong>, при ошибке автоматически подхватывается
+                    <strong>WinGet</strong>. На Linux — <strong>APT → Snap</strong> или <strong>DNF</strong> (RedOS,
+                    RHEL, Fedora, CentOS, Rocky, AlmaLinux).</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💾</span>
+                <h3>Флеш-карта 512 ГБ</h3>
+                <p>Портативная версия утилиты и автономная библиотека из 30+ установочных файлов для быстрого
+                    развёртывания классов без интернета.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧩</span>
+                <h3>PyQt6 + многопоточность</h3>
+                <p>Очередь задач (<code>QtTaskManager</code>) работает в фоновом потоке и общается с UI через
+                    <code>UiAdapter</code> (<code>on_log</code>/<code>on_progress</code>). Кнопка «✖ Отменить» реально
+                    убивает процесс установки.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡</span>
+                <h3>Безопасность и прозрачность</h3>
+                <p>Никаких сторонних сборок: загрузка идёт из официальных репозиториев. После установки парсится путь из
+                    логов и выводится в очереди серым цветом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гайд по пользованию -->
+    <section
+        id="guide"
+        class="guide-section"
+    >
+        <div class="section-header">
+            <h2 class="section-title"><span>//</span> Гайд по пользованию Instally</h2>
+            <p class="section-subtitle">Пошаговое руководство, разбор реального интерфейса PyQt6, работа с флеш-картой и
+                диагностика</p>
+        </div>
+
+        <div class="guide-tabs">
+            <button
+                class="guide-tab active"
+                onclick="switchGuideTab('quickstart', this)"
+            >1. Быстрый старт (4 шага)</button>
+            <button
+                class="guide-tab"
+                onclick="switchGuideTab('ui-tour', this)"
+            >2. Интерактивный обзор интерфейса</button>
+            <button
+                class="guide-tab"
+                onclick="switchGuideTab('modes', this)"
+            >3. Онлайн и Офлайн (Флеш-карта)</button>
+            <button
+                class="guide-tab"
+                onclick="switchGuideTab('troubleshoot', this)"
+            >4. Статусы, отмена и Сервисный тест</button>
+        </div>
+
+        <!-- Вкладка 1 -->
+        <div
+            id="tab-quickstart"
+            class="guide-panel active"
+        >
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h4>Запуск с правами Администратора</h4>
+                    <p>При старте <code>main.py</code> вызывает <code>get_admin_permisions()</code>: на Windows
+                        запрашивается UAC (перезапуск с <code>runas</code>), на Linux требуется <code>sudo</code>/root.
+                        Также настраивается кэш Choco в <span class="code-inline">C:\ChocolateyCache</span>.</p>
                 </div>
-                <div class="download-box">
-                    <h2>Версия для Linux</h2>
-                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-x86_64" class="btn btn-light" download>Скачать для Linux</a>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h4>Поиск и выбор программ</h4>
+                    <p>Введите название или описание в строку <strong>«Поиск...»</strong> — каталог мгновенно
+                        отфильтруется. Доступны категории: «Базовый софт», «Для разработчика», «Сисадмину», «Офисный
+                        пакет», «Мультимедиа», «Браузеры», «Для преподавания», «Диагностика системы», «Виртуализация»,
+                        «Разработка».</p>
                 </div>
-                <div class="download-box">
-                    <h2>Версия для macOS</h2>
-                    <a href="#" class="btn btn-light" onclick="startDownload('macOS')">Скачать для macOS</a>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h4>Установка или скачивание ZIP</h4>
+                    <p>Кнопка <strong>«Установить»</strong> ставит пакет через движок. Для записей с
+                        <code>download_url</code> (например, «Универсальный скачиватель») кнопка меняется на
+                        <strong>«Скачать ZIP»</strong> — архив скачивается в <span
+                            class="code-inline">~/Downloads/Instally_Apps/&lt;name&gt;</span> и открывается папка.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h4>Очередь, отмена и путь</h4>
+                    <p>Внизу отображается <strong>ОЧЕРЕДЬ ЗАДАЧ</strong>. Кнопка <strong>«✖ Отменить»</strong>
+                        выставляет <code>cancel_event</code> и завершает процесс. После успеха выводится зелёное
+                        <strong>«✅ Готово»</strong> и серым — путь установки из лога.</p>
+                </div>
+            </div>
+
+            <div class="guide-two-col">
+                <div class="guide-info-card">
+                    <h3>Флажок «Принудительно» (Force Reinstall)</h3>
+                    <ul class="guide-list">
+                        <li><strong>Как работает:</strong> Если программа уже установлена, движок возвращает код <span
+                                class="code-inline"
+                            >-2</span> (already installed), и в очереди появляется жёлтый статус <strong>«⚠️ Уже
+                                установлено»</strong>.</li>
+                        <li><strong>Переустановка:</strong> Установите галочку <strong>«Принудительно»</strong>. В
+                            Windows добавится флаг <span class="code-inline">--force</span>, в Linux — <span
+                                class="code-inline"
+                            >--reinstall</span>, и пакет встанет заново.</li>
+                    </ul>
+                </div>
+                <div class="guide-info-card">
+                    <h3>Кнопка ⚙ (Сервисное меню)</h3>
+                    <ul class="guide-list">
+                        <li><strong>Назначение:</strong> Кнопка шестерёнки в правом верхнем углу открывает
+                            <code>ServiceMenu</code>.</li>
+                        <li><strong>Тест пакетов:</strong> Кнопка «Запустить тест программ» вызывает
+                            <code>run_tests()</code>, проверяя наличие пакетов в менеджерах и рисуя кольца
+                            <code>ActivityRings</code> (зелёные — OK, жёлтые — только fallback, красные — ошибки).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка 2: Интерактивный макет -->
+        <div
+            id="tab-ui-tour"
+            class="guide-panel"
+        >
+            <p style="color: var(--text-secondary); margin-bottom: 18px;">
+                Кликните по любому элементу реального макета <strong>Instally — PyQt6 Edition</strong> ниже, чтобы
+                увидеть пояснение:
+            </p>
+
+            <div class="ui-tour-wrapper">
+                <div class="ui-window-bar">
+                    <div class="ui-window-title">
+                        <span style="color: var(--accent);">◆</span> Instally — PyQt6 Edition
+                    </div>
+                    <div class="ui-window-controls">
+                        <span>—</span>
+                        <span>□</span>
+                        <span>✕</span>
+                    </div>
+                </div>
+
+                <div class="ui-app-header">
+                    <div
+                        class="ui-brand ui-hotspot"
+                        onclick="inspectUI('brand')"
+                    >
+                        <span style="color: var(--accent); font-size: 1.4rem;">◆</span>
+                        <div class="ui-brand-title">Instally</div>
+                    </div>
+
+                    <div
+                        class="ui-search-mock"
+                        onclick="inspectUI('search')"
+                    >
+                        Поиск...
+                    </div>
+
+                    <div class="ui-controls-right">
+                        <div
+                            class="ui-force-check ui-hotspot"
+                            onclick="inspectUI('force')"
+                        >
+                            ☐ Принудительно
+                        </div>
+                        <div
+                            class="ui-gear-btn ui-hotspot"
+                            onclick="inspectUI('gear')"
+                        >⚙</div>
+                    </div>
+                </div>
+
+                <div class="ui-body">
+                    <div class="ui-cat-label">
+                        Сисадмину <small>11 шт.</small>
+                    </div>
+
+                    <div class="ui-cards-row">
+                        <div
+                            class="ui-soft-card"
+                            onclick="inspectUI('card_install')"
+                        >
+                            <div>
+                                <h5>Wireshark</h5>
+                                <p>Анализатор сетевого трафика</p>
+                            </div>
+                            <div class="ui-install-btn">Установить</div>
+                        </div>
+                        <div
+                            class="ui-soft-card"
+                            onclick="inspectUI('card_install')"
+                        >
+                            <div>
+                                <h5>MobaXterm</h5>
+                                <p>SSH/RDP/VNC-терминал</p>
+                            </div>
+                            <div class="ui-install-btn">Установить</div>
+                        </div>
+                        <div
+                            class="ui-soft-card"
+                            onclick="inspectUI('card_zip')"
+                        >
+                            <div>
+                                <h5>Универсальный скачиватель</h5>
+                                <p>Видео и музыка с 1000+ сайтов</p>
+                            </div>
+                            <div class="ui-install-btn">Скачать ZIP</div>
+                        </div>
+                        <div
+                            class="ui-soft-card"
+                            onclick="inspectUI('card_install')"
+                        >
+                            <div>
+                                <h5>7-Zip</h5>
+                                <p>Архиватор</p>
+                            </div>
+                            <div class="ui-install-btn">Установить</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="ui-queue-panel ui-hotspot"
+                    onclick="inspectUI('queue')"
+                >
+                    <div class="ui-queue-title">ОЧЕРЕДЬ ЗАДАЧ</div>
+                    <div class="ui-queue-item status-ok">
+                        <span>✅ <strong>7-Zip — Готово</strong></span>
+                        <span style="color: var(--text-muted); font-size: 0.82rem;">в C:\Program Files\7-Zip\</span>
+                    </div>
+                    <div class="ui-queue-item status-warn">
+                        <span>⚠️ <strong>Sysinternals Suite — Уже установлено</strong></span>
+                        <span style="color: var(--text-secondary); font-size: 0.8rem;">отметьте «Принудительно» для
+                            переустановки</span>
+                    </div>
+                    <div class="ui-queue-item status-cancel">
+                        <span>⏹ <strong>Wireshark — Отменено</strong></span>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px;">
+                        Готово. Установлено: 1, уже было: 1, ошибок: 0.
+                    </div>
+                    <div class="ui-progress-bar"></div>
+                </div>
+
+                <div
+                    class="ui-inspector-box"
+                    id="ui-inspector-output"
+                >
+                    <span style="font-size: 1.4rem;">💡</span>
+                    <div>
+                        <strong id="inspector-title">Подсказка по интерфейсу</strong>
+                        <p id="inspector-text">Кликните по строке поиска, чекбоксу «Принудительно», кнопке ⚙, карточке
+                            программы или нижней «Очереди задач».</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка 3: Онлайн и Офлайн -->
+        <div
+            id="tab-modes"
+            class="guide-panel"
+        >
+            <div class="guide-two-col">
+                <div class="guide-info-card">
+                    <h3>🌐 Онлайн-режим (Пакетные менеджеры)</h3>
+                    <ul class="guide-list">
+                        <li><strong>Windows:</strong> Основной движок <strong>Chocolatey</strong>. Если пакет не найден
+                            или упал с 404, <code>installer.py</code> запускает цепочку <strong>WinGet</strong> по ID из
+                            каталога.</li>
+                        <li><strong>Linux (Debian/Ubuntu/Mint/Pop/Kali):</strong> <strong>APT</strong> с предварительным
+                            <code>apt-get update</code> и фолбэком на <strong>Snap</strong> (с поддержкой
+                            <code>--classic</code>).</li>
+                        <li><strong>Linux (RedOS/RHEL/Fedora/CentOS/Rocky/AlmaLinux):</strong> Используется движок
+                            <strong>DNF</strong>.</li>
+                        <li><strong>Прямые загрузки:</strong> Для отдельных программ (например, «Универсальный
+                            скачиватель» или OpenIDE) используется <code>zipEngine</code> — скачивание по URL с
+                            прогрессом и проверкой отмены.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-info-card">
+                    <h3>💾 Офлайн-режим (Флеш-карта 512 ГБ)</h3>
+                    <ul class="guide-list">
+                        <li><strong>Для чего:</strong> Развёртывание ПО в классах без Wi-Fi или при чистой установке ОС,
+                            когда онлайн-менеджеры недоступны.</li>
+                        <li><strong>Что внутри:</strong> Портативная сборка Instally + 30+ актуальных установщиков,
+                            отобранных по опросу студентов и преподавателей.</li>
+                        <li><strong>Кэш и логи:</strong> Choco кэширует загрузки в <span
+                                class="code-inline">C:\ChocolateyCache</span>, логи пишутся в <span
+                                class="code-inline">%LOCALAPPDATA%\Instally\logs\app.log</span> (Windows) и <span
+                                class="code-inline"
+                            >~/.local/share/Instally/logs</span> (Linux).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка 4: Статусы и диагностика -->
+        <div
+            id="tab-troubleshoot"
+            class="guide-panel"
+        >
+            <div class="guide-two-col">
+                <div class="guide-info-card">
+                    <h3>Статусы в очереди и коды возврата движка</h3>
+                    <ul class="guide-list">
+                        <li><strong style="color: var(--success);">✅ Готово (зелёный):</strong> Код <code>0</code> или
+                            <code>3010</code>. Справа серым выводится распарсенный путь установки.</li>
+                        <li><strong style="color: var(--warning);">⚠️ Уже установлено (жёлтый):</strong> Код
+                            <code>-2</code> (<code>RC_ALREADY_INSTALLED</code>). Требуется флажок «Принудительно».</li>
+                        <li><strong style="color: var(--danger);">❌ Ошибка (красный):</strong> Код <code>-404</code>
+                            (custom error) или ненулевой код возврата.</li>
+                        <li><strong style="color: var(--danger);">⏹ Отменено (красный):</strong> Код <code>-1</code>
+                            (<code>RC_CANCELLED</code>) после нажатия «✖ Отменить» или таймаута (120 с).</li>
+                    </ul>
+                </div>
+
+                <div class="guide-info-card">
+                    <h3>Сервисный тест (⚙ → ActivityRings)</h3>
+                    <ul class="guide-list">
+                        <li><strong>API теста:</strong> <code>run_tests()</code> возвращает словарь
+                            <code>total, ok, warnings, errors</code> и списки программ.</li>
+                        <li><strong>Кольца:</strong> Внутреннее зелёное — найдено в основном менеджере; среднее жёлтое —
+                            найдено только в fallback (Winget/Snap); внешнее красное — не найдено нигде.</li>
+                        <li><strong>Логи и ошибки:</strong> Если окно PyQt6 не запускается, проверьте вывод консоли и
+                            файл <code>app.log</code>.</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Блок: База знаний (Классический FAQ) -->
-    <section id="kb" class="knowledge-base">
-        <div class="container">
-            <h2 class="section-title">База знаний</h2>
-            <p class="section-subtitle">Кликните на интересующий вопрос, чтобы мгновенно развернуть подробный ответ</p>
-            
-            <div class="faq-wrapper">
-                
-                <!-- Вопрос 1 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Где хранятся конфигурационные файлы программы?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Конфигурационные файлы хранятся в директории пользователя. 
-                            В Windows: <code>%APPDATA%\SysAdminTools\config.json</code>. 
-                            В Linux и macOS: <code>~/.config/sysadmintools/config.json</code>.
-                        </div>
-                    </div>
-                </div>
+    <!-- Каталог -->
+    <section id="catalog">
+        <div class="section-header">
+            <h2 class="section-title"><span>//</span> Каталог программ в Instally</h2>
+            <p class="section-subtitle">63 программы в общем каталоге (58+ отображается под текущую ОС), включая
+                Wireshark, утилиты Sysinternals, среды разработки и СУБД</p>
+        </div>
 
-                <!-- Вопрос 2 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Как обновить программу до последней версии?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Программа проверяет обновления автоматически при запуске. 
-                            Также можно скачать новую версию со страницы загрузки и установить её поверх текущей — 
-                            все настройки и база данных сохранятся.
-                        </div>
-                    </div>
+        <div class="catalog-grid">
+            <div class="catalog-card">
+                <h4>Сисадмину <span>11 шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">Wireshark</span>
+                    <span class="soft-tag">PowerShell 7</span>
+                    <span class="soft-tag">Sysinternals Suite</span>
+                    <span class="soft-tag">Process Explorer</span>
+                    <span class="soft-tag">PsTools</span>
+                    <span class="soft-tag">MobaXterm</span>
+                    <span class="soft-tag">WinSCP</span>
+                    <span class="soft-tag">PuTTY</span>
+                    <span class="soft-tag">Uninstall Tool</span>
+                    <span class="soft-tag">Windows Admin Center</span>
+                    <span class="soft-tag">Zabbix Agent</span>
                 </div>
+            </div>
 
-                <!-- Вопрос 3 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Поддерживается ли работа через прокси-сервер?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Да. В разделе «Настройки → Сеть» можно указать адрес прокси-сервера, порт, 
-                            а также логин и пароль для аутентификации. Поддерживаются протоколы HTTP и SOCKS5.
-                        </div>
-                    </div>
+            <div class="catalog-card">
+                <h4>Для разработчика <span>4 шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">Git</span>
+                    <span class="soft-tag">VS Code</span>
+                    <span class="soft-tag">Python 3</span>
+                    <span class="soft-tag">DBeaver</span>
                 </div>
+            </div>
 
-                <!-- Вопрос 4 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Какие права нужны для запуска программы?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Для базового мониторинга достаточно прав обычного пользователя. 
-                            Для сканирования портов, работы с сетевыми интерфейсами и системными службами 
-                            требуются права администратора (root).
-                        </div>
-                    </div>
+            <div class="catalog-card">
+                <h4>Офисный пакет <span>7 шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">LibreOffice</span>
+                    <span class="soft-tag">Adobe Reader</span>
+                    <span class="soft-tag">Notepad++</span>
+                    <span class="soft-tag">Notepadqq</span>
+                    <span class="soft-tag">WinRAR</span>
+                    <span class="soft-tag">RAR</span>
+                    <span class="soft-tag">Everything</span>
                 </div>
+            </div>
 
-                <!-- Вопрос 5 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Как экспортировать отчёт о работе?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            В меню «Отчёты» выберите нужный период и нажмите «Экспорт». 
-                            Доступны форматы PDF, CSV и JSON. Отчёт сохраняется в папку «Документы» 
-                            или в указанную вами директорию.
-                        </div>
-                    </div>
+            <div class="catalog-card">
+                <h4>Разработка и СУБД <span>10 шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">Visual Studio 2022</span>
+                    <span class="soft-tag">IntelliJ IDEA CE</span>
+                    <span class="soft-tag">OpenIDE</span>
+                    <span class="soft-tag">PyCharm CE</span>
+                    <span class="soft-tag">Code::Blocks</span>
+                    <span class="soft-tag">Qt Creator</span>
+                    <span class="soft-tag">Android Studio</span>
+                    <span class="soft-tag">MySQL</span>
+                    <span class="soft-tag">MariaDB</span>
+                    <span class="soft-tag">Nginx</span>
                 </div>
+            </div>
 
+            <div class="catalog-card">
+                <h4>Диагностика и виртуализация <span>13 шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">WizTree</span>
+                    <span class="soft-tag">Baobab</span>
+                    <span class="soft-tag">CPU-Z / GPU-Z</span>
+                    <span class="soft-tag">HWMonitor</span>
+                    <span class="soft-tag">Speccy</span>
+                    <span class="soft-tag">AIDA64 Extreme</span>
+                    <span class="soft-tag">OpenHashTab / GtkHash</span>
+                    <span class="soft-tag">VirtualBox</span>
+                    <span class="soft-tag">Docker Desktop</span>
+                    <span class="soft-tag">GNS3</span>
+                </div>
+            </div>
+
+            <div class="catalog-card">
+                <h4>Базовый софт и браузеры <span>18+ шт.</span></h4>
+                <div class="tag-cloud">
+                    <span class="soft-tag">7-Zip</span>
+                    <span class="soft-tag">VLC</span>
+                    <span class="soft-tag">Firefox</span>
+                    <span class="soft-tag">Chrome</span>
+                    <span class="soft-tag">Yandex Browser</span>
+                    <span class="soft-tag">Opera</span>
+                    <span class="soft-tag">Edge</span>
+                    <span class="soft-tag">GIMP</span>
+                    <span class="soft-tag">Inkscape</span>
+                    <span class="soft-tag">Audacity</span>
+                    <span class="soft-tag">OBS Studio</span>
+                    <span class="soft-tag">Blender</span>
+                    <span class="soft-tag">Scratch / Thonny</span>
+                    <span class="soft-tag">GeoGebra / Maxima</span>
+                    <span class="soft-tag">RustDesk</span>
+                    <span class="soft-tag">Универсальный скачиватель</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Загрузка -->
+    <section id="download">
+        <div class="section-header">
+            <h2 class="section-title"><span>//</span> Загрузка дистрибутива</h2>
+            <p class="section-subtitle">Актуальные сборки с GitHub (проект GIT01-byte/Instally) для Windows, Linux и
+                macOS</p>
+        </div>
+
+        <div class="download-grid">
+            <!-- Windows -->
+            <div class="download-card">
+                <div>
+                    <div class="os-icon">🪟</div>
+                    <h3>Windows</h3>
+                    <p>Windows 10/11 (x64). PyQt6 UI, движки Chocolatey + WinGet, кэш
+                        <code>C:\ChocolateyCache</code>.<br><span
+                            style="color: var(--text-muted); font-size: 0.82rem;">Размер: ~35.3 МБ</span></p>
+                </div>
+                <a
+                    class="btn btn-primary"
+                    href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally.exe"
+                    target="_blank"
+                    rel="noopener"
+                >Скачать Instally.exe</a>
+            </div>
+
+            <!-- Linux x86_64 -->
+            <div class="download-card">
+                <div>
+                    <div class="os-icon">🐧</div>
+                    <h3>Linux (x86_64)</h3>
+                    <p>Ubuntu, Debian, Mint, Pop, Kali (APT → Snap), а также RedOS/Fedora/CentOS (DNF).<br><span
+                            style="color: var(--text-muted); font-size: 0.82rem;"
+                        >Размер: ~72 МБ</span></p>
+                </div>
+                <a
+                    class="btn btn-primary"
+                    href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-linux-x86_64"
+                    target="_blank"
+                    rel="noopener"
+                >Скачать x86_64</a>
+            </div>
+
+            <!-- Linux aarch64 -->
+            <div class="download-card">
+                <div>
+                    <div class="os-icon">🐧</div>
+                    <h3>Linux (ARM64)</h3>
+                    <p>Сборка для 64-битных ARM-процессоров (aarch64) и одноплатных ПК / ARM-ноутбуков.<br><span
+                            style="color: var(--text-muted); font-size: 0.82rem;"
+                        >Размер: ~67.5 МБ</span></p>
+                </div>
+                <a
+                    class="btn btn-primary"
+                    href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-linux-aarch64"
+                    target="_blank"
+                    rel="noopener"
+                >Скачать aarch64</a>
+            </div>
+
+            <!-- macOS -->
+            <div class="download-card">
+                <div>
+                    <div class="os-icon">🍎</div>
+                    <h3>macOS</h3>
+                    <p>Архив с приложением для macOS (интеграция с пакетным менеджером Homebrew).<br><span
+                            style="color: var(--text-muted); font-size: 0.82rem;"
+                        >Размер: ~120 МБ</span></p>
+                </div>
+                <a
+                    class="btn btn-primary"
+                    href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-macOS.zip"
+                    target="_blank"
+                    rel="noopener"
+                >Скачать Instally-macOS.zip</a>
+            </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 24px; font-size: 0.88rem; color: var(--text-secondary);">
+            Все файлы и контрольные суммы SHA-256 доступны на
+            <a
+                href="https://github.com/GIT01-byte/Instally/releases/latest"
+                target="_blank"
+                rel="noopener"
+                style="color: var(--accent);"
+            >странице последнего релиза GitHub</a>.
+        </p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="section-header">
+            <h2 class="section-title"><span>//</span> База знаний</h2>
+            <p class="section-subtitle">Техническая документация и ответы на вопросы</p>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button
+                    class="faq-question"
+                    onclick="toggleFaq(this)"
+                >
+                    <span>Как работает установка и почему она безопасна?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <code>installer.py</code> определяет ОС и запускает цепочки официальных пакетных менеджеров:
+                    <strong>Chocolatey → WinGet</strong> на Windows и <strong>APT → Snap</strong> (или
+                    <strong>DNF</strong>) на Linux. Скачивание идёт с официальных репозиториев, без сторонних «репаков».
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button
+                    class="faq-question"
+                    onclick="toggleFaq(this)"
+                >
+                    <span>Почему в очереди рядом с «Готово» появляется путь к папке?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <code>baseEngine.py</code> читает поток вывода установщика и ищет строки вида
+                    <code>Installing to ...</code>, <code>Target directory: ...</code>,
+                    <code>Install location: ...</code>. Найденный путь сохраняется в <code>install_path</code> и
+                    передаётся в <code>TaskQueue.update_task</code>, где отображается серым цветом.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button
+                    class="faq-question"
+                    onclick="toggleFaq(this)"
+                >
+                    <span>Что произойдёт, если нажать «✖ Отменить» во время установки?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <code>TaskItemWidget</code> отправляет <code>cancel_requested(task_id)</code> в
+                    <code>QtTaskManager</code>. Тот выставляет <code>threading.Event</code>, а
+                    <code>baseEngine.run_process</code> в цикле проверяет событие и вызывает
+                    <code>process.kill()</code>, возвращая код <code>-1 (RC_CANCELLED)</code>. В очереди статус меняется
+                    на красный «⏹ Отменено».
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button
+                    class="faq-question"
+                    onclick="toggleFaq(this)"
+                >
+                    <span>Для чего нужна кнопка ⚙ и что показывают кольца?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    Кнопка открывает <code>ServiceMenu</code>. Кнопка «Запустить тест программ» вызывает
+                    <code>run_tests()</code>, который проверяет наличие пакетов через <code>choco/apt/winget/snap</code>
+                    и возвращает словарь счётчиков. Виджет <code>ActivityRings</code> (QPainter) рисует три кольца:
+                    зелёное (OK), жёлтое (найдено только в fallback) и красное (не найдено).
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button
+                    class="faq-question"
+                    onclick="toggleFaq(this)"
+                >
+                    <span>Какие ОС поддерживаются и какие планы по macOS?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    Сейчас поддерживаются Windows и Linux (APT/Snap/DNF). Для macOS в планах отдельный движок на базе
+                    <strong>Homebrew</strong> (стартовый набор 10–15 программ). Офлайн-часть проекта — флеш-карта 512 ГБ
+                    с 30+ установщиками и портативной версией утилиты.
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Подвал -->
-    <footer class="footer">
-        <div class="container">
-            &copy; 2025 SysAdmin.tools — Все права защищены.
-        </div>
+    <footer>
+        <div class="footer-brand">◆ INSTALLY</div>
+        <p>© 2026 МГТУ им. Г.И. Носова. Многопрофильный колледж.</p>
+        <p style="margin-top: 4px; color: var(--text-muted);">Проект по специальности 09.02.01 «Компьютерные системы и
+            комплексы» • Дресвянников К.М., Гайсин Т.С.</p>
     </footer>
 
+    <div
+        id="toast"
+        class="toast"
+    >
+        <strong style="color: var(--accent); display: block; margin-bottom: 4px;">Переход к релизу</strong>
+        <span
+            id="toast-msg"
+            style="font-size: 0.9rem; color: var(--text-secondary);"
+        ></span>
+    </div>
+
     <script>
-        // Переключение FAQ-аккордеона
-        function toggleFaq(element) {
-            const item = element.parentElement;
-            item.classList.toggle('active');
+        function switchGuideTab(tabName, btnElement) {
+            document.querySelectorAll('.guide-tab').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.guide-panel').forEach(panel => panel.classList.remove('active'));
+
+            btnElement.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
         }
 
-        // Заглушка для macOS (если ссылка ещё не готова)
-        function startDownload(platform) {
-            alert('Ссылка для ' + platform + ' скоро появится.');
+        const uiDescriptions = {
+            brand: {
+                title: 'Логотип и название (◆ Instally)',
+                text: 'Шапка главного окна MainWindow. Приложение использует PyQt6 и тему QSS из frontend/styles.py.'
+            },
+            search: {
+                title: 'Строка поиска («Поиск...»)',
+                text: 'Поле QLineEdit с сигналом textChanged. Фильтрует программы по полям name и desc и перерисовывает сетку карточек.'
+            },
+            force: {
+                title: 'Чекбокс «Принудительно»',
+                text: 'Передаёт force=True в QtTaskManager.add_task. На Windows добавляет флаг --force к choco, на Linux — --reinstall.'
+            },
+            gear: {
+                title: 'Кнопка ⚙ (Сервисное меню)',
+                text: 'Открывает диалог ServiceMenu с кнопкой «Запустить тест программ» и виджетом ActivityRings (кольца OK/Fallback/Ошибки).'
+            },
+            card_install: {
+                title: 'Карточка AppCard (кнопка «Установить»)',
+                text: 'Испускает сигнал install_requested(dict). QtTaskManager добавляет задачу в TaskQueue и запускает installer.install() в фоновом потоке.'
+            },
+            card_zip: {
+                title: 'Карточка с download_url («Скачать ZIP»)',
+                text: 'Если у программы указан download_url, кнопка меняется на «Скачать ZIP». Вызывается zipEngine.download_and_extract_zip() в папку Downloads/Instally_Apps.'
+            },
+            queue: {
+                title: 'Очередь задач (TaskQueue)',
+                text: 'QListWidget с кастомными TaskItemWidget. Поддерживает статусы «В очереди», «Установка», «✅ Готово» + путь, «⚠️ Уже установлено», «❌ Ошибка», «⏹ Отменено» и кнопку отмены.'
+            }
+        };
+
+        function inspectUI(key) {
+            const info = uiDescriptions[key];
+            if (!info) return;
+            document.getElementById('inspector-title').textContent = info.title;
+            document.getElementById('inspector-text').textContent = info.text;
+        }
+
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            item.classList.toggle('open');
         }
     </script>
 </body>
+
 </html>
