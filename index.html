@@ -3,40 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Программа Сисадмина — Скачать и FAQ</title>
+    <title>Instally // Программа и флеш-карта сисадмина</title>
     <style>
-        /* Базовые стили и сброс настроек */
+        /* ================= ПЕРЕМЕННЫЕ И БАЗА ================= */
+        :root {
+            --bg-base: #0a0b10;
+            --bg-panel: rgba(20, 22, 35, 0.7);
+            --neon-purple: #bd93f9;
+            --neon-cyan: #00f0ff;
+            --neon-green: #50fa7b;
+            --text-main: #f8f8f2;
+            --text-muted: #8b8d9a;
+            --border-glow: 0 0 15px rgba(189, 147, 249, 0.3);
+            --font-main: 'Segoe UI', Inter, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: #f8fafc;
-            color: #1e293b;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-main);
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            overflow-x: hidden;
+            /* Фоновая сетка в стиле киберпанк */
+            background-image: 
+                linear-gradient(rgba(189, 147, 249, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(189, 147, 249, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
-            width: 100%;
+            position: relative;
+            z-index: 2;
         }
 
-        /* 1. ШАПКА И НАВИГАЦИЯ */
+        /* ================= ШАПКА ================= */
         .header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
-            position: sticky;
+            position: fixed;
             top: 0;
+            width: 100%;
+            background: rgba(10, 11, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(189, 147, 249, 0.2);
             z-index: 1000;
         }
 
@@ -44,15 +62,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 75px;
         }
 
         .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #2563eb;
-            letter-spacing: -0.5px;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(189, 147, 249, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
+
+        .logo span { color: var(--neon-cyan); }
 
         .nav-links {
             display: flex;
@@ -61,87 +85,190 @@
         }
 
         .nav-links a {
+            color: var(--text-muted);
             text-decoration: none;
-            color: #475569;
             font-weight: 500;
-            font-size: 1rem;
-            transition: color 0.2s ease;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
         }
 
         .nav-links a:hover {
-            color: #2563eb;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
         }
 
-        /* Общие стили для секций */
+        /* ================= ГЛАВНЫЙ ЭКРАН (HERO) ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        /* Неоновое свечение на фоне */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(189, 147, 249, 0.1) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px;
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 40px;
+        }
+
+        .authors-info {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #5f6170;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-purple);
+            display: inline-block;
+            text-align: left;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--neon-purple);
+            color: #000;
+            box-shadow: 0 0 20px rgba(189, 147, 249, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #caa9fa;
+            box-shadow: 0 0 30px rgba(189, 147, 249, 0.8);
+            transform: translateY(-3px);
+        }
+
+        /* ================= СЕКЦИИ ================= */
         section {
             padding: 100px 0;
         }
 
         .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
+            font-size: 2.5rem;
+            font-weight: 800;
             text-align: center;
             margin-bottom: 15px;
-            color: #0f172a;
+            font-family: var(--font-mono);
         }
+
+        .section-title span { color: var(--neon-cyan); }
 
         .section-subtitle {
             text-align: center;
-            color: #64748b;
-            margin-bottom: 50px;
+            color: var(--text-muted);
+            margin-bottom: 60px;
             font-size: 1.1rem;
         }
 
-        /* 2. БЛОК: ГЛАВНАЯ */
-        .hero {
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            padding: 140px 0;
-            text-align: center;
+        /* ================= ХАРАКТЕРИСТИКИ ПРОЕКТА ================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
         }
 
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #1e3a8a;
+        .feature-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(189, 147, 249, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
             margin-bottom: 20px;
-            line-height: 1.2;
+            color: var(--neon-purple);
         }
 
-        .hero p {
-            font-size: 1.25rem;
-            color: #475569;
-            max-width: 600px;
-            margin: 0 auto 40px auto;
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
         }
 
-        /* Кнопки */
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-            text-align: center;
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
-        .btn-primary {
-            background-color: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-        /* 3. БЛОК: СКАЧАТЬ */
-        .download {
-            background-color: #ffffff;
-            border-top: 1px solid #e2e8f0;
+        /* ================= СКАЧИВАНИЕ ================= */
+        .download-section {
+            background: linear-gradient(180deg, transparent, rgba(189, 147, 249, 0.05));
+            border-top: 1px solid rgba(189, 147, 249, 0.1);
+            border-bottom: 1px solid rgba(189, 147, 249, 0.1);
         }
 
         .download-grid {
@@ -151,147 +278,145 @@
         }
 
         .download-box {
-            background: #0f172a;
-            color: #ffffff;
+            background: var(--bg-panel);
+            border: 1px solid rgba(0, 240, 255, 0.2);
             padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            text-align: center;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            gap: 25px;
-            text-align: center;
+            gap: 20px;
+            transition: all 0.3s ease;
         }
 
-        .download-box h2 {
-            color: #ffffff;
-            font-size: 1.6rem;
+        .download-box:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
         }
 
-        .btn-light {
-            background-color: #ffffff;
-            color: #0f172a;
+        .download-box h3 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .download-box .os-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
             width: 100%;
         }
 
-        .btn-light:hover {
-            background-color: #f1f5f9;
-            transform: translateY(-2px);
+        .btn-outline:hover {
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
         }
 
-        /* 4. БЛОК: КЛАССИЧЕСКИЙ FAQ АККОРДЕОН */
-        .knowledge-base {
-            background-color: #f1f5f9;
-            border-top: 1px solid #e2e8f0;
-        }
-
+        /* ================= FAQ (БАЗА ЗНАНИЙ) ================= */
         .faq-wrapper {
             max-width: 800px;
             margin: 0 auto;
         }
 
         .faq-item {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
             margin-bottom: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: border-color 0.2s ease;
+            transition: all 0.3s ease;
         }
 
         .faq-item:hover {
-            border-color: #2563eb;
+            border-color: rgba(189, 147, 249, 0.4);
         }
 
-        /* Интерактивная кнопка-вопрос */
         .faq-question {
             padding: 20px 25px;
-            background: #ffffff;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            user-select: none;
-            color: #1e293b;
-            transition: background-color 0.2s ease;
+            color: var(--text-main);
+            transition: color 0.3s ease;
         }
 
-        .faq-question:hover {
-            background-color: #f8fafc;
-        }
+        .faq-question:hover { color: var(--neon-purple); }
 
-        /* Индикатор + / - */
         .faq-icon {
-            font-size: 1.3rem;
-            color: #2563eb;
-            font-weight: bold;
-            transition: transform 0.25s ease;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            transition: transform 0.3s ease;
         }
 
-        /* Блок ответа (Плавное разворачивание по высоте) */
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #475569;
-            font-size: 1rem;
-            background-color: #f8fafc;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.2);
         }
 
         .faq-answer-content {
-            padding: 20px 25px;
-            border-top: 1px solid #f1f5f9;
+            padding: 0 25px 20px 25px;
+            font-size: 0.95rem;
         }
 
-        /* Стили активного (открытого) аккордеона */
         .faq-item.active {
-            border-color: #2563eb;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(189, 147, 249, 0.1);
         }
 
-        .faq-item.active .faq-answer {
-            max-height: 300px; /* С запасом для текста */
-        }
+        .faq-item.active .faq-answer { max-height: 600px; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--neon-purple); }
 
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg); /* Поворачивает плюсик, превращая в крестик/минус */
-            color: #ef4444;
-        }
-
-        /* ПОДВАЛ (FOOTER) */
+        /* ================= ПОДВАЛ ================= */
         .footer {
-            background-color: #0f172a;
-            color: #64748b;
-            padding: 30px 0;
+            background: #050609;
+            padding: 40px 0;
             text-align: center;
             font-size: 0.9rem;
-            border-top: 1px solid #1e293b;
-            margin-top: auto;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
-        /* АДАПТИВНОСТЬ */
+        .footer-logo {
+            font-family: var(--font-mono);
+            color: var(--neon-purple);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* ================= АДАПТИВНОСТЬ ================= */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
             .navbar { flex-direction: column; height: auto; padding: 15px 0; gap: 15px; }
-            .nav-links { gap: 20px; }
+            .nav-links { gap: 15px; }
             section { padding: 60px 0; }
-            .download-grid { grid-template-columns: 1fr; }
-            .faq-question { padding: 15px 20px; font-size: 1rem; }
+            .section-title { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Шапка с навигацией -->
+    <!-- Шапка -->
     <header class="header">
         <div class="container navbar">
-            <div class="logo">SysAdmin.tools</div>
+            <div class="logo">◆ INSTALLY<span>.exe</span></div>
             <nav>
                 <ul class="nav-links">
                     <li><a href="#home">Главная</a></li>
+                    <li><a href="#features">О проекте</a></li>
                     <li><a href="#download">Скачать</a></li>
                     <li><a href="#kb">База знаний</a></li>
                 </ul>
@@ -299,140 +424,189 @@
         </div>
     </header>
 
-    <!-- Блок: Главная -->
+    <!-- Главный экран -->
     <section id="home" class="hero">
         <div class="container">
-            <h1>Программа Сисадмина</h1>
-            <p>Универсальный инструмент для мониторинга сети, автоматизации рутинных задач и быстрого устранения неполадок в корпоративной ИТ-инфраструктуре.</p>
-            <a href="#download" class="btn btn-primary">Перейти к скачиванию</a>
+            <div class="hero-badge">Проект МГТУ им. Г.И. Носова</div>
+            <h1>
+                Программа и флеш-карта<br>
+                <span class="gradient-text">Системного Администратора</span>
+            </h1>
+            <p>Унифицированное ПО для студентов и преподавателей. Автоматическая установка, обновление и офлайн-доступ к базе из 30+ программ на флеш-накопителе объемом <b>512 ГБ</b>.</p>
+            
+            <div class="authors-info">
+                <strong>Авторы:</strong> Дресвянников К.М. и Гайсин Т.С. (Группа Кс-26-1)<br>
+                <strong>Руководитель:</strong> Марков Д.Д.<br>
+                <strong>Специальность:</strong> 09.02.01 Компьютерные системы и комплексы
+            </div>
+
+            <a href="#download" class="btn btn-primary">Инициализировать загрузку</a>
         </div>
     </section>
 
-    <!-- Блок: Скачать -->
-    <section id="download" class="download">
+    <!-- Характеристики проекта -->
+    <section id="features" class="container">
+        <h2 class="section-title">// Суть <span>проекта</span></h2>
+        <p class="section-subtitle">Гибридный формат (онлайн + офлайн) для цифровизации образования</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Автоматизация</h3>
+                <p>Программа берет на себя поиск, скачивание и тихую установку. Вам больше не нужно искать установщики по разным сайтам.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Флеш-карта 512 ГБ</h3>
+                <p>В комплект входит физический накопитель, содержащий более 30 установочных файлов. Работает даже без доступа в интернет.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🖥️</div>
+                <h3>Кроссплатформенность</h3>
+                <p>Поддержка не менее 3 операционных систем. Единый интерфейс для Windows, Linux и macOS (в разработке).</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Безопасность</h3>
+                <p>Использование официальных пакетных менеджеров (Chocolatey, APT) исключает заражение системы пиратским софтом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок скачивания -->
+    <section id="download" class="download-section">
         <div class="container">
-            <h2 class="section-title">Доступно для всех платформ</h2>
+            <h2 class="section-title">// Загрузка <span>дистрибутива</span></h2>
+            <p class="section-subtitle">Скачайте актуальную версию Instally для вашей ОС</p>
             
             <div class="download-grid">
                 <div class="download-box">
-                    <h2>Версия для Windows</h2>
-                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally.exe" class="btn btn-light" download>Скачать для Windows</a>
+                    <div class="os-icon">🪟</div>
+                    <h3>Windows</h3>
+                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally.exe" class="btn btn-outline" download>Скачать .exe</a>
                 </div>
                 <div class="download-box">
-                    <h2>Версия для Linux</h2>
-                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-x86_64" class="btn btn-light" download>Скачать для Linux</a>
+                    <div class="os-icon">🐧</div>
+                    <h3>Linux</h3>
+                    <a href="https://github.com/GIT01-byte/Instally/releases/latest/download/Instally-x86_64" class="btn btn-outline" download>Скачать бинарник</a>
                 </div>
                 <div class="download-box">
-                    <h2>Версия для macOS</h2>
-                    <a href="#" class="btn btn-light" onclick="startDownload('macOS')">Скачать для macOS</a>
+                    <div class="os-icon">🍎</div>
+                    <h3>macOS</h3>
+                    <a href="#" class="btn btn-outline" onclick="alert('Сборка для macOS находится в стадии бета-тестирования и скоро появится!');">В разработке</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Блок: База знаний (Классический FAQ) -->
-    <section id="kb" class="knowledge-base">
-        <div class="container">
-            <h2 class="section-title">База знаний</h2>
-            <p class="section-subtitle">Кликните на интересующий вопрос, чтобы мгновенно развернуть подробный ответ</p>
+    <!-- База знаний -->
+    <section id="kb" class="container">
+        <h2 class="section-title">// База <span>знаний</span></h2>
+        <p class="section-subtitle">Техническая документация и ответы на частые вопросы</p>
+        
+        <div class="faq-wrapper">
             
-            <div class="faq-wrapper">
-                
-                <!-- Вопрос 1 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Где хранятся конфигурационные файлы программы?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Конфигурационные файлы хранятся в директории пользователя. 
-                            В Windows: <code>%APPDATA%\SysAdminTools\config.json</code>. 
-                            В Linux и macOS: <code>~/.config/sysadmintools/config.json</code>.
-                        </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Какие задачи решает данный проект?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Проект создан для снижения трудозатрат студентов и преподавателей. Мы выявили более 50 часто используемых программ и объединили их в единую экосистему. Вместо ручного поиска по сайтам, вы запускаете одну программу, которая сама скачивает и устанавливает всё необходимое в фоновом режиме.
                     </div>
                 </div>
-
-                <!-- Вопрос 2 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Как обновить программу до последней версии?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Программа проверяет обновления автоматически при запуске. 
-                            Также можно скачать новую версию со страницы загрузки и установить её поверх текущей — 
-                            все настройки и база данных сохранятся.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Вопрос 3 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Поддерживается ли работа через прокси-сервер?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Да. В разделе «Настройки → Сеть» можно указать адрес прокси-сервера, порт, 
-                            а также логин и пароль для аутентификации. Поддерживаются протоколы HTTP и SOCKS5.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Вопрос 4 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Какие права нужны для запуска программы?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            Для базового мониторинга достаточно прав обычного пользователя. 
-                            Для сканирования портов, работы с сетевыми интерфейсами и системными службами 
-                            требуются права администратора (root).
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Вопрос 5 -->
-                <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">
-                        <span>Как экспортировать отчёт о работе?</span>
-                        <div class="faq-icon">+</div>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            В меню «Отчёты» выберите нужный период и нажмите «Экспорт». 
-                            Доступны форматы PDF, CSV и JSON. Отчёт сохраняется в папку «Документы» 
-                            или в указанную вами директорию.
-                        </div>
-                    </div>
-                </div>
-
             </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Как работает установка программ под капотом?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Под капотом Instally использует официальные пакетные менеджеры. На Windows это <b>Chocolatey</b> (с фолбэком на <b>Winget</b>), на Linux — <b>APT</b> (с переходом на <b>Snap</b>). Программа перехватывает логи установки, парсит пути сохранения файлов и отображает прогресс в удобном интерфейсе.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Что именно находится на флеш-карте на 512 ГБ?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        В рамках четвертого этапа нашего проекта, на флеш-карту записывается не менее 30 установочных файлов популярных программ. Это необходимо для тех случаев, когда на компьютере нет доступа к сети Интернет или скачивание больших объемов данных затруднено. Флешка формируется как автономная библиотека.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Требуются ли права администратора для работы?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Да, для установки системного ПО (например, драйверов или Visual Studio) требуются права администратора. При запуске программа запросит повышение привилегий через UAC (на Windows) или root-доступ (на Linux).
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Безопасно ли использовать вашу программу?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Абсолютно. В отличие от сомнительных сборок из интернета, наш установщик скачивает файлы напрямую из проверенных репозиториев (Choco/Apt). Мы не распространяем пиратский софт и не модифицируем системные файлы ОС.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Кто является целевой аудиторией?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        В первую очередь это студенты и преподаватели образовательных организаций города Магнитогорск. В рамках 3-го этапа мы планируем распространить продукт среди не менее <b>3 преподавателей</b> через официальные рассылки для внедрения в учебный процесс.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Какие перспективы развития проекта?</span>
+                    <div class="faq-icon">+</div>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        В планах: регулярное обновление базы данных, добавление видеоинструкций на сайт-гайд, масштабирование на другие образовательные учреждения, а также внедрение функции <b>«тихой» пакетной установки по профилям</b> (например, «Профиль программиста», «Офисный пакет», «Дизайн и графика»).
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <!-- Подвал -->
     <footer class="footer">
         <div class="container">
-            &copy; 2025 SysAdmin.tools — Все права защищены.
+            <div class="footer-logo">◆ INSTALLY</div>
+            <p>© 2026 МГТУ им. Г.И. Носова. Многопрофильный колледж.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Проект по специальности 09.02.01 "Компьютерные системы и комплексы"</p>
         </div>
     </footer>
 
     <script>
-        // Переключение FAQ-аккордеона
+        // Логика аккордеона для FAQ
         function toggleFaq(element) {
             const item = element.parentElement;
             item.classList.toggle('active');
-        }
-
-        // Заглушка для macOS (если ссылка ещё не готова)
-        function startDownload(platform) {
-            alert('Ссылка для ' + platform + ' скоро появится.');
         }
     </script>
 </body>
